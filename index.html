@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Learning Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <div class="logo">
+                    <img src="images/site-logo.png" alt="Site Logo" class="logo-image">
+                    <h2>Personal <span>Learning</span> Tracker</h2>
+                </div>
+                <p>Track your learning journey</p>
+            </div>
+            <div id="auth-error" class="error-message" style="display:none;"></div>
+            <form id="auth-form" onsubmit="return false;">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <div class="auth-buttons">
+                    <button id="login-btn" type="button" class="primary-btn">Login</button>
+                    <button id="signup-btn" type="button" class="secondary-btn">Sign Up</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-container" style="display:none;">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="images/site-logo.png" alt="Site Logo" class="logo-image">
+                    <h2>Personal <span>Learning</span> Tracker</h2>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active" data-page="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li data-page="skill-management">
+                    <i class="fas fa-tasks"></i>
+                    <span>Skills</span>
+                </li>
+                <li data-page="session-tracking">
+                    <i class="fas fa-clock"></i>
+                    <span>Sessions</span>
+                </li>
+                <li data-page="resource-library">
+                    <i class="fas fa-book"></i>
+                    <span>Resources</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </nav>
+        <main class="main-content">
+            <div class="page-container">
+                <div id="dashboard" class="page active">
+                    <header class="content-header">
+                        <h1 id="page-title">Dashboard</h1>
+                        <div class="user-info">
+                            <span id="user-email"></span>
+                        </div>
+                    </header>
+                    <div class="page-content">
+                        <div class="dashboard-grid">
+                            <div class="dashboard-card">
+                                <h3>Total Learning Time</h3>
+                                <p id="total-learning-time">0 minutes</p>
+                            </div>
+                            <div class="dashboard-card">
+                                <h3>Learning Time by Skill</h3>
+                                <ul id="learning-time-by-skill"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="skill-management" class="page">
+                    <header class="content-header">
+                        <h1>Skills Management</h1>
+                        <div class="user-info">
+                            <span id="user-email"></span>
+                        </div>
+                    </header>
+                    <div class="page-content">
+                        <div class="add-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="skill-name">Skill Name</label>
+                            <input type="text" id="skill-name" placeholder="Enter skill name" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="skill-category">Category</label>
+                            <select id="skill-category" class="form-control">
+                                <option value="">Select category</option>
+                                <option value="programming">Programming</option>
+                                <option value="design">Design</option>
+                                <option value="language">Language</option>
+                                <option value="business">Business</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="skill-target">Target Level</label>
+                            <select id="skill-target" class="form-control">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="skill-proficiency">Current Proficiency</label>
+                            <select id="skill-proficiency" class="form-control">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="skill-hours">Weekly Target Hours</label>
+                            <input type="number" id="skill-hours" placeholder="Hours per week" class="form-control" min="1" max="168">
+                        </div>
+                    </div>
+                    <button id="add-skill-btn" class="primary-btn">Add Skill</button>
+                </div>
+                <div class="list-container">
+                    <h3>Your Skills</h3>
+                    <div class="skills-grid" id="skill-list"></div>
+                </div>
+                    </div>
+                </div>
+
+                <div id="session-tracking" class="page">
+                    <header class="content-header">
+                        <h1>Learning Sessions</h1>
+                        <div class="user-info">
+                            <span id="user-email"></span>
+                        </div>
+                    </header>
+                    <div class="page-content">
+                        <div class="add-form">
+                    <select id="session-skill-select" class="full-width"></select>
+                    <input type="number" id="session-duration" placeholder="Duration (minutes)" class="full-width">
+                    <textarea id="session-notes" placeholder="Notes" class="full-width"></textarea>
+                    <button id="add-session-btn" class="primary-btn">Add Session</button>
+                </div>
+                <div class="list-container">
+                    <h3>Your Sessions</h3>
+                    <ul id="session-list" class="item-list"></ul>
+                </div>
+                    </div>
+                </div>
+
+                <div id="resource-library" class="page">
+                    <header class="content-header">
+                        <h1>Resource Library</h1>
+                        <div class="user-info">
+                            <span id="user-email"></span>
+                        </div>
+                    </header>
+                    <div class="page-content">
+                        <div class="add-form">
+                            <input type="text" id="resource-title" placeholder="Resource Title" class="full-width">
+                            <input type="url" id="resource-url" placeholder="Resource URL" class="full-width">
+                            <select id="resource-skill-select" class="full-width"></select>
+                            <button id="add-resource-btn" class="primary-btn">Add Resource</button>
+                        </div>
+                        <div class="list-container">
+                            <h3>Your Resources</h3>
+                            <ul id="resource-list" class="item-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
